@@ -63,7 +63,7 @@ def generateRandomWalker(seed):
     rng = np.random.default_rng(seed)
     sats = []
     N_planes = random.randint(3, 20)
-    N_per_plane = T // N_planes
+    N_per_plane = max(1, T // N_planes)
     orbital_params = {
         "INCLINATION" : np.degrees(np.arccos(rng.uniform(-1, 1))),
         "RAAN" : 0,

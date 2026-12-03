@@ -387,7 +387,7 @@ class Main():
             "H": 600,  # 600 to start
         }
 
-        ACTIVATE_DISPLAY = True
+        ACTIVATE_DISPLAY = False
         ACTIVATE_REFRESH = False
 
         configuration_type = input("Configuration type (walker, random, random-walker):\n/")
@@ -553,7 +553,7 @@ class Main():
                         if N_planes == 15 and N_per_plane == 69:
                             #simuScoreNplanes(avg_pseudo_speed_ratio, costs_for_Ns, N_planes, TEST_V)
                             #simuScoreNplanesNperplane(result_mesure_point, TEST_V, MIN_ELEVATION_DEG, 8e-14)
-                            simuScoreNplanesNperplaneH(result_mesure_point, TEST_V, MIN_ELEVATION_DEG, 8e-14, orbital_params['H'], N_simu, orbital_params, configuration_type)
+                            simuScoreNplanesNperplaneH(result_mesure_point, TEST_V, MIN_ELEVATION_DEG, 8e14, orbital_params['H'], N_simu, orbital_params, configuration_type)
                             result_mesure_point = []
 
                             # if the total simulation is complete
@@ -579,7 +579,7 @@ class Main():
                         direct_distance = calculateDirectDistance(sa_point_angle)
 
                     case "random": # Not usable yet
-                        simuScoreNplanesNperplaneH(result_mesure_point, TEST_V, MIN_ELEVATION_DEG, 8e-14, orbital_params['H'], N_simu, orbital_params, configuration_type)
+                        simuScoreNplanesNperplaneH(result_mesure_point, TEST_V, MIN_ELEVATION_DEG, 8e14, orbital_params['H'], N_simu, orbital_params, configuration_type)
                         N_simu += 1
 
                         satellites, altitude = generateRandom(SEED + mesure_number*N_simu)
@@ -590,7 +590,7 @@ class Main():
 
                     case "random-walker":
                         if N_simu == 50:        # 20 simu
-                            simuScoreNplanesNperplaneHRandomW(result_mesure_point, TEST_V, MIN_ELEVATION_DEG, 8e-14, configuration_type)
+                            simuScoreNplanesNperplaneHRandomW(result_mesure_point, TEST_V, MIN_ELEVATION_DEG, 8e14, configuration_type)
                             result_mesure_point = []
                             main_end = time.time()
                             print(f"[SUCCESS] simulation completed successfully (duration : {main_end - main_start}s)")

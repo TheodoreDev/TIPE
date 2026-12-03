@@ -37,7 +37,7 @@ def readDataW(savename):
     save_raw = reading(f'./simu-saves/{savename}.ted')
     TEST_V = save_raw['simu_version']
 
-    h_keys = sorted(k for k in save_raw if k != 'simu_version')
+    h_keys = sorted(k for k in save_raw if k != 'simu_version' and k != 'type')
     print(f"{len(h_keys)} altitude(s) in {savename}")
 
     best_idx_list = []
@@ -95,6 +95,7 @@ def readDataW(savename):
     if best_config_best_idx is None:
         print(f"[ERROR] No configuration reaches coverage >= {COVERAGE_MIN} on any altitude")
         displayingParetoPerH(per_h, TEST_V, 'walker')
+        return
 
     result_points_best = save_raw[best_config_idx]['raw_data']
 
